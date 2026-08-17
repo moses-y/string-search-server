@@ -1,0 +1,25 @@
+[Unit]
+Description=String Search Server
+After=network.target
+
+[Service]
+Type=simple
+User=stringserver
+Group=stringserver
+WorkingDirectory=/opt/string-search
+ExecStart=/usr/bin/python3 -m src.server /etc/string-search/server.conf
+Restart=on-failure
+RestartSec=5
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=string-search
+
+# Security settings
+PrivateTmp=true
+ProtectSystem=full
+NoNewPrivileges=true
+ReadWritePaths=/var/log/string-search /var/run/string-search
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,38 @@
+# Secrets and local TLS material — regenerate with openssl, never commit
+.env
+*.key
+*.pem
+
+# Python virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Cache directories
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Project specific
+benchmark_results/
+report_generator.py
+plan.md
+PRD.md
+reporting_templates.md
+Algorithmic Sciences - Introductory Task.md
+
+# Temp files
+*.pyc
+*.pyo
+*.pyd
+.Python
+.coverage
+htmlcov/
+# Build artifact — regenerate with create_submission_zip.py
+submission.zip
+*.zip
